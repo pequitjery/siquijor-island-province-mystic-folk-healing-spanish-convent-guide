@@ -5,9 +5,8 @@ export const festivals = [
 		when: 'Annual · Confirm locally',
 		description:
 			'A town celebration associated with Lazi’s history and community life, often featuring performances, pageantry, and local gatherings.',
-		image:
-			'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'People gathered together at an outdoor music and dance event',
+		image: '/images/solili-festival.webp',
+		imageAlt: 'Colorfully dressed dancers performing along a festival parade route',
 	},
 	{
 		name: 'Dilaab Festival',
