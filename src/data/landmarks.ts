@@ -44,9 +44,8 @@ export const landmarks = [
 		category: 'Cave & karst',
 		description:
 			'A limestone cave experience best explored with an authorized local guide and appropriate footwear. Conditions can change after rain.',
-		image:
-			'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'A dramatic natural rock formation inside a cave',
+		image: '/images/cantabon-waterfall.png',
+		imageAlt: 'Turquoise pool below cascades at a forest waterfall',
 	},
 	{
 		name: 'Salagdoong Beach',
