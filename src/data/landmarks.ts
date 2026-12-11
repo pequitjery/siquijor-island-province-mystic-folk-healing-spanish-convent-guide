@@ -53,14 +53,8 @@ export const landmarks = [
 		category: 'Coastal place',
 		description:
 			'A well-known cove along Siquijor’s eastern coast. Check current access, water conditions, and safety notices before swimming.',
-		image:
-			'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Salagdoong_Beach%2C_Siquijor.jpg/960px-Salagdoong_Beach%2C_Siquijor.jpg',
-		imageAlt: 'Blue water along Salagdoong Beach in Siquijor',
-		imageCredit: {
-			author: 'FroyAgta',
-			href: 'https://commons.wikimedia.org/wiki/File:Salagdoong_Beach,_Siquijor.jpg',
-			license: 'CC BY-SA 4.0',
-		},
+		image: '/images/salagdoong-beach.png',
+		imageAlt: 'Turquoise water and a wooded shoreline at Salagdoong Beach',
 	},
 	{
 		name: 'Mount Bandilaan Natural Park',
