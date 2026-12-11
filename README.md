@@ -35,8 +35,18 @@ npm run preview
 - `/festivals` — Community celebrations and visitor etiquette
 - `/visit` — Travel information and visitor inquiry form
 
-Festival dates, ferry schedules, and office hours can change. Confirm current details with local authorities and transport operators before travel. The inquiry form is a front-end demonstration and does not send email.
+Festival dates, ferry schedules, and office hours can change. Confirm current details with local authorities and transport operators before travel. The visitor inquiry form sends submissions through Resend.
 
 ## Deployment
 
-The project is configured for Astro's static output and can be deployed to Vercel by importing the repository. No server adapter or secret environment variables are required for the core guide.
+The project uses the Astro Vercel adapter for the server-rendered contact endpoint; the other pages remain statically generated. Deploy by importing the repository into Vercel.
+
+### Configure visitor inquiry email
+
+Create a Resend API key and verify the sender domain at [resend.com/domains](https://resend.com/domains). Set these environment variables in Vercel Project Settings before deploying:
+
+- `RESEND_API_KEY` — Resend API key.
+- `CONTACT_TO_EMAIL` — inbox that should receive visitor inquiries.
+- `CONTACT_FROM_EMAIL` — sender in `Name <email@verified-domain>` format, using your verified domain.
+
+For local development, copy `.env.example` to `.env` and set the same values. Never commit `.env` or expose these values in client-side code. Without the required values, the form redirects to its error page and does not report a successful send.
