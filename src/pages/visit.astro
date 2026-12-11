@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+	title="Visitor Guide | Plan Your Siquijor Visit"
+	description="Practical visitor information for getting to Siquijor, choosing a season, and connecting with the provincial tourism desk."
+>
+	<main>
+		<PageHeader
+			eyebrow="Before you set out"
+			title="Your island<br />visitor guide"
+			description="A few practical details make it easier to arrive prepared—and leave more room for discovery."
+			image="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Salagdoong_Beach%2C_Siquijor.jpg/960px-Salagdoong_Beach%2C_Siquijor.jpg"
+			imageAlt="Blue water along Salagdoong Beach in Siquijor"
+			number="03"
+			imageCredit={{
+				label: "Photo: FroyAgta · CC BY-SA 4.0",
+				href: "https://commons.wikimedia.org/wiki/File:Salagdoong_Beach,_Siquijor.jpg",
+			}}
+		/>
+		<Section
+			eyebrow="The useful details"
+			title="Plan the journey, then slow down"
+			introduction="Schedules and office hours may change on public holidays or due to weather. Check with transport operators and local tourism offices close to your travel date."
+		>
+			<div class="visitor-grid">
+				<article class="info-card reveal">
+					<span class="info-card__number">01</span>
+					<p class="eyebrow">Getting here</p>
+					<h3>Come by sea</h3>
+					<p>Passenger ferries connect Siquijor with Dumaguete and other nearby islands. Routes and sailing times vary by operator and season; book ahead and confirm the port.</p>
+					<a class="text-link" href="https://www.google.com/maps/search/Siquijor+Port+Philippines" target="_blank" rel="noreferrer">Find Siquijor Port <span aria-hidden="true">↗</span></a>
+				</article>
+				<article class="info-card reveal">
+					<span class="info-card__number">02</span>
+					<p class="eyebrow">When to visit</p>
+					<h3>Choose your season</h3>
+					<p>Generally drier months fall around November to May, while wetter weather is more likely from June to October. Conditions vary—check forecasts and sea advisories.</p>
+					<p class="info-card__note">Festival dates are set locally and can change each year.</p>
+				</article>
+				<article class="info-card reveal">
+					<span class="info-card__number">03</span>
+					<p class="eyebrow">Tourism desk</p>
+					<h3>Ask the locals</h3>
+					<p>Contact the Provincial Tourism Office through the Siquijor Provincial Government or visit the provincial capitol area in Siquijor town.</p>
+					<p class="info-card__note">Government offices are typically open weekdays, 8:00 AM–5:00 PM; confirm current hours and contact details before visiting.</p>
+				</article>
+			</div>
+		</Section>
+		<section class="contact-section" id="inquiry">
+			<div class="shell contact-layout">
+				<div class="contact-copy reveal">
+					<p class="eyebrow">Questions before you go?</p>
+					<h2>Send a note<br />to the island desk.</h2>
+					<p>Use the form to draft a visitor question or share feedback about your trip.</p>
+					<div class="contact-copy__detail">
+						<span aria-hidden="true">✳</span>
+						<p>For urgent schedule or weather updates, contact your ferry operator directly.</p>
+					</div>
+				</div>
+				<ContactForm />
+			</div>
+		</section>
+	</main>
+</BaseLayout>

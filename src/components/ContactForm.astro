@@ -1,0 +1,41 @@
+<form class="contact-form reveal" id="visitor-form">
+	<div class="contact-form__heading">
+		<p class="eyebrow">Visitor inquiry</p>
+		<p>Tell us what you’d like to know.</p>
+	</div>
+	<div class="form-row">
+		<label for="visitor-name">Your name <span aria-hidden="true">*</span></label>
+		<input id="visitor-name" name="name" autocomplete="name" required />
+	</div>
+	<div class="form-row">
+		<label for="visitor-email">Email address <span aria-hidden="true">*</span></label>
+		<input id="visitor-email" name="email" type="email" autocomplete="email" required />
+	</div>
+	<div class="form-row">
+		<label for="visitor-topic">What is your message about?</label>
+		<select id="visitor-topic" name="topic">
+			<option value="travel">Getting around & travel planning</option>
+			<option value="heritage">Heritage sites & local guides</option>
+			<option value="events">Festivals & community events</option>
+			<option value="feedback">Visitor feedback</option>
+		</select>
+	</div>
+	<div class="form-row">
+		<label for="visitor-message">Your message <span aria-hidden="true">*</span></label>
+		<textarea id="visitor-message" name="message" rows="5" required></textarea>
+	</div>
+	<button class="button button--dark" type="submit">Prepare inquiry <span aria-hidden="true">↗</span></button>
+	<p class="form-disclaimer">This demonstration form does not send email. Please contact the provincial tourism office directly for assistance.</p>
+	<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+	const visitorForm = document.querySelector<HTMLFormElement>('#visitor-form');
+	const formStatus = document.querySelector<HTMLElement>('#form-status');
+
+	visitorForm?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (!visitorForm.reportValidity() || !formStatus) return;
+		formStatus.textContent = 'Your inquiry is ready. This demo form is not connected to an inbox; please contact the local tourism office directly.';
+	});
+</script>

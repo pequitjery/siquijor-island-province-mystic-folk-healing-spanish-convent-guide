@@ -1,0 +1,40 @@
+---
+interface Landmark {
+	name: string;
+	location: string;
+	category: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+	imageCredit?: {
+		author: string;
+		href: string;
+		license: string;
+	};
+}
+
+interface Props {
+	place: Landmark;
+	index: number;
+}
+
+const { place, index } = Astro.props;
+const number = String(index).padStart(2, '0');
+---
+
+<article class="place-card reveal">
+	<div class="place-card__image-wrap">
+		<img src={place.image} alt={place.imageAlt} loading="lazy" />
+		<span class="place-card__number">{number}</span>
+		{place.imageCredit && (
+			<a class="image-credit" href={place.imageCredit.href} target="_blank" rel="noreferrer">
+				Photo: {place.imageCredit.author} · {place.imageCredit.license}
+			</a>
+		)}
+	</div>
+	<div class="place-card__body">
+		<div class="place-card__meta"><span>{place.category}</span><span>{place.location}</span></div>
+		<h3>{place.name}</h3>
+		<p>{place.description}</p>
+	</div>
+</article>

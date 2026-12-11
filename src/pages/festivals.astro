@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals';
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar | Siquijor Island"
+	description="Explore Siquijor's community festivals, folk healing traditions, visitor etiquette, and seasonal celebrations."
+>
+	<main>
+		<PageHeader
+			eyebrow="Gatherings & living traditions"
+			title="Festivals &<br />Cultural Calendar"
+			description="Celebrate with the island, not just beside it. Each gathering reflects the pride, memory, and everyday creativity of its community."
+			image="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=2000&q=85"
+			imageAlt="Warm lights at a community evening celebration"
+			number="02"
+		/>
+		<Section
+			eyebrow="A year of local celebrations"
+			title="Follow the rhythm of the towns"
+			introduction="Festival schedules can shift from year to year. Confirm dates with the municipal tourism office or local government before making travel plans."
+		>
+			<div class="festival-grid">
+				{festivals.map((festival, index) => <FestivalCard festival={festival} index={index + 1} />)}
+			</div>
+		</Section>
+		<section class="etiquette-section">
+			<div class="shell etiquette-layout">
+				<div class="etiquette-intro reveal">
+					<p class="eyebrow">A little care goes a long way</p>
+					<h2>Be a thoughtful guest.</h2>
+					<p>Festivals are community celebrations first. Join with respect, patience, and an open mind.</p>
+				</div>
+				<div class="etiquette-list">
+					<article class="etiquette-item reveal">
+						<span>01</span>
+						<div><h3>Ask before photographing</h3><p>Get permission before taking close-up photos of performers, healers, or private ceremonies.</p></div>
+					</article>
+					<article class="etiquette-item reveal">
+						<span>02</span>
+						<div><h3>Follow local guidance</h3><p>Some rituals and places are not for public participation. Let community hosts set the boundaries.</p></div>
+					</article>
+					<article class="etiquette-item reveal">
+						<span>03</span>
+						<div><h3>Support local makers</h3><p>Choose locally made food and crafts, carry cash for small stalls, and dispose of waste responsibly.</p></div>
+					</article>
+					<article class="etiquette-item reveal">
+						<span>04</span>
+						<div><h3>Plan for island time</h3><p>Allow extra time for ferries, weather, and busy streets. Be patient with changing schedules.</p></div>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+</BaseLayout>

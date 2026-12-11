@@ -1,0 +1,31 @@
+---
+interface Festival {
+	name: string;
+	location: string;
+	when: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+}
+
+interface Props {
+	festival: Festival;
+	index?: number;
+}
+
+const { festival, index = 1 } = Astro.props;
+const number = String(index).padStart(2, '0');
+---
+
+<article class="festival-card reveal">
+	<div class="festival-card__image-wrap">
+		<img src={festival.image} alt={festival.imageAlt} loading="lazy" />
+		<span class="festival-card__number">{number}</span>
+	</div>
+	<div class="festival-card__body">
+		<div class="festival-card__meta"><span>{festival.when}</span><span>{festival.location}</span></div>
+		<h3>{festival.name}</h3>
+		<p>{festival.description}</p>
+		<p class="festival-card__note">Confirm this year's program with the local government before traveling.</p>
+	</div>
+</article>

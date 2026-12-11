@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks';
+---
+
+<BaseLayout
+	title="Heritage & Landmarks | Siquijor Island"
+	description="Discover Lazi Church and Convent, Cambugahay Falls, the Old Enchanted Balete Tree, and more places across Siquijor."
+>
+	<main>
+		<PageHeader
+			eyebrow="Places of memory & wonder"
+			title="Heritage &<br />Landmarks"
+			description="From coral-stone architecture to forest pools and coastal sanctuaries, take time to see what makes each place distinct."
+			image="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2000&q=85"
+			imageAlt="Sunlight filtering through a dense tropical forest"
+			number="01"
+		/>
+		<Section
+			eyebrow="Explore at island pace"
+			title="Six places to begin"
+			introduction="These landmarks are spread across the island. Check local conditions before setting out, and follow guidance from site caretakers and community guides."
+		>
+			<div class="catalog-grid">
+				{landmarks.map((place, index) => <LandmarkCard place={place} index={index + 1} />)}
+			</div>
+		</Section>
+		<section class="care-note">
+			<div class="shell care-note__inner reveal">
+				<span class="care-note__icon" aria-hidden="true">✳</span>
+				<div>
+					<p class="eyebrow">Leave the place better</p>
+					<h2>Travel gently through living places.</h2>
+					<p>Respect church services, sacred spaces, posted rules, and the people who call these places home.</p>
+				</div>
+				<a class="text-link" href="/visit">Visitor tips <span aria-hidden="true">→</span></a>
+			</div>
+		</section>
+	</main>
+</BaseLayout>

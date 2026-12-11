@@ -1,0 +1,33 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+	number: string;
+	imageCredit?: {
+		label: string;
+		href: string;
+	};
+}
+
+const { eyebrow, title, description, image, imageAlt, number, imageCredit } = Astro.props;
+---
+
+<section class="page-hero" style={`--banner-image: url("${image}")`} aria-label={imageAlt}>
+	<div class="page-hero__veil"></div>
+	<div class="page-hero__content shell">
+		<div class="page-hero__copy">
+			<p class="eyebrow page-hero__eyebrow">{eyebrow}</p>
+			<h1 set:html={title}></h1>
+			<p class="page-hero__description">{description}</p>
+		</div>
+		<p class="page-hero__number"><span>FIELD NOTES</span>{number}</p>
+	</div>
+	{imageCredit && (
+		<a class="page-hero__credit" href={imageCredit.href} target="_blank" rel="noreferrer">
+			{imageCredit.label}
+		</a>
+	)}
+</section>

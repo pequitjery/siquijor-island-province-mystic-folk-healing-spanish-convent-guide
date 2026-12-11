@@ -1,16 +1,102 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks';
+
+const featuredLandmarks = landmarks.slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Siquijor Island Province | Mystic Folk Healing & Spanish Convent Guide"
+	description="Explore the heritage sites, healing traditions, festivals, and natural wonders of Siquijor Island, Philippines."
+>
+	<main>
+		<section class="home-hero" aria-labelledby="home-title">
+			<div class="home-hero__image" aria-hidden="true"></div>
+			<div class="home-hero__content shell">
+				<p class="eyebrow home-hero__eyebrow">Negros Island Region · Philippines</p>
+				<h1 id="home-title" class="home-hero__title">Siquijor<span>Mystic folk healing & Spanish convent guide</span></h1>
+				<p class="home-hero__description">
+					Discover living folk traditions, Spanish-era convent heritage, and the quiet wonders of an island shaped by tide and time.
+				</p>
+				<a class="button button--light" href="/landmarks">
+					Explore the island <span aria-hidden="true">↗</span>
+				</a>
+				<div class="home-hero__note">
+					<span class="home-hero__note-line" aria-hidden="true"></span>
+					<span>A slower way to discover the Visayas</span>
+				</div>
+			</div>
+			<a
+				class="home-hero__credit"
+				href="https://commons.wikimedia.org/wiki/File:Salagdoong_Beach,_Siquijor.jpg"
+				target="_blank"
+				rel="noreferrer"
+			>Photo: FroyAgta · CC BY-SA 4.0</a>
+			<a class="home-hero__scroll" href="#island-story" aria-label="Scroll to the island story">
+				<span aria-hidden="true">↓</span>
+			</a>
+		</section>
+
+		<Section
+			id="island-story"
+			eyebrow="A place with many layers"
+			title="An island shaped by tide, time, and tradition."
+			introduction="Siquijor is known for clear-water coves and waterfalls, but its character runs deeper—in coral-stone churches, close-knit towns, and healing knowledge passed from one generation to the next."
+			variant="story"
+		>
+			<div class="story-grid reveal">
+				<div class="story-grid__image-wrap">
+					<img
+						class="story-grid__image"
+						src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85"
+						alt="Gentle waves moving across a tropical shoreline"
+						loading="lazy"
+					/>
+					<p class="image-caption">A shoreline made for taking the long way around.</p>
+				</div>
+				<div class="story-grid__copy">
+					<p class="story-grid__index">01 / THE ISLAND</p>
+					<h3>Small in distance.<br />Rich in stories.</h3>
+					<p>
+						Across six municipalities, every turn brings a different glimpse of island life: Lazi’s
+						Spanish-era church and convent, the cool cascades of Cambugahay, and the quiet shade of an
+						ancient balete tree.
+					</p>
+					<p>
+						Meet the place with curiosity and care. Local guides, artisans, and community keepers are the
+						best people to help its stories unfold.
+					</p>
+					<a class="text-link" href="/visit">Plan a thoughtful visit <span aria-hidden="true">→</span></a>
+				</div>
+			</div>
+		</Section>
+
+		<section class="highlights section-pad" aria-labelledby="highlights-title">
+			<div class="shell">
+				<div class="section-heading reveal">
+					<div>
+						<p class="eyebrow">The island, in three moments</p>
+						<h2 id="highlights-title">Begin with a sense of wonder.</h2>
+					</div>
+					<a class="text-link" href="/landmarks">All places <span aria-hidden="true">→</span></a>
+				</div>
+				<div class="highlight-grid">
+					{featuredLandmarks.map((place, index) => <LandmarkCard place={place} index={index + 1} />)}
+				</div>
+			</div>
+		</section>
+
+		<section class="journey-cta">
+			<div class="journey-cta__inner shell reveal">
+				<p class="eyebrow">Make room for the unexpected</p>
+				<h2>Find your own way<br />into the island’s story.</h2>
+				<div class="journey-cta__links">
+					<a class="button button--light" href="/festivals">See the cultural calendar</a>
+					<a class="journey-cta__text-link" href="/visit">Visitor guide <span aria-hidden="true">↗</span></a>
+				</div>
+			</div>
+		</section>
+	</main>
+</BaseLayout>

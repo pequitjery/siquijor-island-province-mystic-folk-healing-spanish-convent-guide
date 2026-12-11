@@ -1,0 +1,60 @@
+---
+const currentPath = Astro.url.pathname;
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/landmarks', label: 'Places' },
+	{ href: '/festivals', label: 'Festivals' },
+	{ href: '/visit', label: 'Visitor guide' },
+];
+---
+
+<header class="site-header">
+	<div class="site-header__inner shell">
+		<a class="brand" href="/" aria-label="Siquijor Island home">
+			<span class="brand__mark" aria-hidden="true">S</span>
+			<span class="brand__text">SIQUIJOR<span>Mystic traditions · heritage</span></span>
+		</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+			<span class="sr-only">Open navigation menu</span>
+			<span></span><span></span>
+		</button>
+		<nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+			{links.map((link) => (
+				<a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+					{link.label}
+				</a>
+			))}
+			<a class="site-nav__plan" href="/visit#inquiry">Plan your visit <span aria-hidden="true">↗</span></a>
+		</nav>
+		<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+			<svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+				<circle cx="12" cy="12" r="4"></circle>
+				<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+			</svg>
+			<svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.5 8.5 0 1 0 20.5 15.4Z"></path>
+			</svg>
+		</button>
+	</div>
+</header>
+
+<script>
+	const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+	const navigation = document.querySelector<HTMLElement>('#primary-nav');
+	const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	const root = document.documentElement;
+
+	menuToggle?.addEventListener('click', () => {
+		const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+		menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+		menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+		navigation?.classList.toggle('is-open', !isExpanded);
+	});
+
+	themeToggle?.addEventListener('click', () => {
+		const nextTheme = root.classList.contains('dark') ? 'light' : 'dark';
+		root.classList.toggle('dark', nextTheme === 'dark');
+		localStorage.setItem('siquijor-theme', nextTheme);
+		themeToggle.setAttribute('aria-label', `Switch to ${nextTheme === 'dark' ? 'light' : 'dark'} mode`);
+	});
+</script>
