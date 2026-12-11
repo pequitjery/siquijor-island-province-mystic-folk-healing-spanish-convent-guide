@@ -13,7 +13,13 @@ const featuredLandmarks = landmarks.slice(0, 3);
 >
 	<main>
 		<section class="home-hero" aria-labelledby="home-title">
-			<div class="home-hero__image" aria-hidden="true"></div>
+		<img
+			class="home-hero__image"
+			src="/images/siquijor-sunset.png"
+			alt="Golden sunset over a quiet shoreline, reflected across the sea"
+			fetchpriority="high"
+		/>
+		<div class="home-hero__shade" aria-hidden="true"></div>
 			<div class="home-hero__content shell">
 				<p class="eyebrow home-hero__eyebrow">Negros Island Region · Philippines</p>
 				<h1 id="home-title" class="home-hero__title">Siquijor<span>Mystic folk healing & Spanish convent guide</span></h1>
@@ -28,12 +34,6 @@ const featuredLandmarks = landmarks.slice(0, 3);
 					<span>A slower way to discover the Visayas</span>
 				</div>
 			</div>
-			<a
-				class="home-hero__credit"
-				href="https://commons.wikimedia.org/wiki/File:Salagdoong_Beach,_Siquijor.jpg"
-				target="_blank"
-				rel="noreferrer"
-			>Photo: FroyAgta · CC BY-SA 4.0</a>
 			<a class="home-hero__scroll" href="#island-story" aria-label="Scroll to the island story">
 				<span aria-hidden="true">↓</span>
 			</a>
