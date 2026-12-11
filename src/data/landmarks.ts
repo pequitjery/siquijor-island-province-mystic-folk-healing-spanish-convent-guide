@@ -20,14 +20,8 @@ export const landmarks = [
 		category: 'Waterfall',
 		description:
 			'Clear freshwater cascades set in a lush landscape. Take care on wet steps and follow local safety guidance near the pools.',
-		image:
-			'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Cambugahay_Falls_01.JPG/960px-Cambugahay_Falls_01.JPG',
+		image: '/images/cambugahay-falls.webp',
 		imageAlt: 'The turquoise cascades of Cambugahay Falls in Lazi',
-		imageCredit: {
-			author: 'Lawrence Ruiz',
-			href: 'https://commons.wikimedia.org/wiki/File:Cambugahay_Falls_01.JPG',
-			license: 'CC BY-SA 4.0',
-		},
 	},
 	{
 		name: 'Old Enchanted Balete Tree',

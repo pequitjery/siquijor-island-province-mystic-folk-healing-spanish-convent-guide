@@ -4,6 +4,11 @@ import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import LandmarkCard from '../components/LandmarkCard.astro';
 import { landmarks } from '../data/landmarks';
+
+const churchPhoto = landmarks.find((place) => place.name === 'Lazi Church & San Isidro Labrador Convent');
+if (!churchPhoto?.imageCredit) {
+	throw new Error('Lazi Church banner photo must include attribution.');
+}
 ---
 
 <BaseLayout
@@ -15,9 +20,13 @@ import { landmarks } from '../data/landmarks';
 			eyebrow="Places of memory & wonder"
 			title="Heritage &<br />Landmarks"
 			description="From coral-stone architecture to forest pools and coastal sanctuaries, take time to see what makes each place distinct."
-			image="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2000&q=85"
-			imageAlt="Sunlight filtering through a dense tropical forest"
+			image={churchPhoto.image}
+			imageAlt={churchPhoto.imageAlt}
 			number="01"
+			imageCredit={{
+				label: `Photo: ${churchPhoto.imageCredit.author} · ${churchPhoto.imageCredit.license}`,
+				href: churchPhoto.imageCredit.href,
+			}}
 		/>
 		<Section
 			eyebrow="Explore at island pace"
