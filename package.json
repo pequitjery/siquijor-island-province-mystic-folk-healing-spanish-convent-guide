@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro dev --background",
+    "test": "node --test tests/contact-validation.test.mjs",
     "astro": "astro"
   },
   "dependencies": {

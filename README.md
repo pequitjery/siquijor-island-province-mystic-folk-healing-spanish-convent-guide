@@ -21,6 +21,8 @@ npm install
 npm run dev
 ```
 
+Run the contact form validation tests with `npm test`.
+
 The Vercel adapter does not support `astro preview`. Use `npm run preview` as a background Astro dev server to test the site and contact endpoint locally. Create a production build for Vercel with:
 
 ```sh

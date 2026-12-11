@@ -1,20 +1,9 @@
 import type { APIRoute } from 'astro';
 import { CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, RESEND_API_KEY } from 'astro:env/server';
 import { Resend } from 'resend';
+import { parseVisitorInquiry } from '../../lib/contact-validation';
 
 export const prerender = false;
-
-const topics = new Map([
-	['travel', 'Getting around & travel planning'],
-	['heritage', 'Heritage sites & local guides'],
-	['events', 'Festivals & community events'],
-	['feedback', 'Visitor feedback'],
-]);
-
-function getFormValue(formData: FormData, key: string): string {
-	const value = formData.get(key);
-	return typeof value === 'string' ? value.trim() : '';
-}
 
 export const POST: APIRoute = async ({ request, redirect }) => {
 	let formData: FormData;
@@ -30,14 +19,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 		return redirect('/thanks', 303);
 	}
 
-	const name = getFormValue(formData, 'name');
-	const email = getFormValue(formData, 'email');
-	const topic = getFormValue(formData, 'topic');
-	const topicLabel = topics.get(topic);
-	const message = getFormValue(formData, 'message');
-	const emailLooksValid = email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-	if (!name || name.length > 100 || !emailLooksValid || !message || message.length > 2000 || !topicLabel) {
+	const inquiry = parseVisitorInquiry(formData);
+	if (!inquiry) {
 		return redirect('/error', 303);
 	}
 
@@ -52,9 +35,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 		const { error } = await resend.emails.send({
 			from: CONTACT_FROM_EMAIL,
 			to: CONTACT_TO_EMAIL,
-			replyTo: email,
+			replyTo: inquiry.email,
 			subject: 'New visitor inquiry — Siquijor Island Guide',
-			text: `Name: ${name}\nEmail: ${email}\nTopic: ${topicLabel}\n\n${message}`,
+			text: `Name: ${inquiry.name}\nEmail: ${inquiry.email}\nTopic: ${inquiry.topicLabel}\n\n${inquiry.message}`,
 		});
 
 		if (error) {
