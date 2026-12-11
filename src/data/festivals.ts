@@ -14,9 +14,8 @@ export const festivals = [
 		when: 'Annual · Confirm locally',
 		description:
 			'A local celebration highlighting the town’s identity through community performances and cultural activities.',
-		image:
-			'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'A crowd enjoying a colorful community celebration',
+		image: '/images/dilaab-festival.webp',
+		imageAlt: 'Dancers performing in gold and red costumes in a local festival parade',
 	},
 	{
 		name: 'Bugwas Festival',
