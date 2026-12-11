@@ -21,11 +21,10 @@ npm install
 npm run dev
 ```
 
-Create a production build with:
+The Vercel adapter does not support `astro preview`. Use `npm run preview` as a background Astro dev server to test the site and contact endpoint locally. Create a production build for Vercel with:
 
 ```sh
 npm run build
-npm run preview
 ```
 
 ## Pages
