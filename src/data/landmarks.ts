@@ -44,9 +44,8 @@ export const landmarks = [
 		category: 'Cave & karst',
 		description:
 			'A limestone cave experience best explored with an authorized local guide and appropriate footwear. Conditions can change after rain.',
-		image:
-			'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'A dramatic natural rock formation inside a cave',
+		image: '/images/cantabon-waterfall.png',
+		imageAlt: 'Turquoise pool below cascades at a forest waterfall',
 	},
 	{
 		name: 'Salagdoong Beach',
@@ -54,14 +53,8 @@ export const landmarks = [
 		category: 'Coastal place',
 		description:
 			'A well-known cove along Siquijor’s eastern coast. Check current access, water conditions, and safety notices before swimming.',
-		image:
-			'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Salagdoong_Beach%2C_Siquijor.jpg/960px-Salagdoong_Beach%2C_Siquijor.jpg',
-		imageAlt: 'Blue water along Salagdoong Beach in Siquijor',
-		imageCredit: {
-			author: 'FroyAgta',
-			href: 'https://commons.wikimedia.org/wiki/File:Salagdoong_Beach,_Siquijor.jpg',
-			license: 'CC BY-SA 4.0',
-		},
+		image: '/images/salagdoong-beach.png',
+		imageAlt: 'Turquoise water and a wooded shoreline at Salagdoong Beach',
 	},
 	{
 		name: 'Mount Bandilaan Natural Park',
@@ -69,8 +62,7 @@ export const landmarks = [
 		category: 'Highland & forest',
 		description:
 			'A forested highland landscape with deep meaning in local traditions. Stay on established paths and follow guidance from community stewards.',
-		image:
-			'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'A shaded forest trail winding between tall trees',
+		image: '/images/mount-bandilaan-trail.png',
+		imageAlt: 'Stone steps winding uphill through the forest at Mount Bandilaan',
 	},
 ];
