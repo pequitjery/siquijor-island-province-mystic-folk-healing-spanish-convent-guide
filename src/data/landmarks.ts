@@ -62,8 +62,7 @@ export const landmarks = [
 		category: 'Highland & forest',
 		description:
 			'A forested highland landscape with deep meaning in local traditions. Stay on established paths and follow guidance from community stewards.',
-		image:
-			'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'A shaded forest trail winding between tall trees',
+		image: '/images/mount-bandilaan-trail.png',
+		imageAlt: 'Stone steps winding uphill through the forest at Mount Bandilaan',
 	},
 ];
