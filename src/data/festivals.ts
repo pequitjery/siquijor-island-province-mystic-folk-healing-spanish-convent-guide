@@ -23,9 +23,8 @@ export const festivals = [
 		when: 'Annual · Confirm locally',
 		description:
 			'A municipal gathering celebrating local life, with a program shaped by residents, performers, and community groups.',
-		image:
-			'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'Performers sharing a dance on an outdoor stage',
+		image: '/images/bugwas-festival.webp',
+		imageAlt: 'Festival dancers in orange and yellow costumes performing indoors',
 	},
 	{
 		name: 'Folk Healing Festival',
@@ -33,8 +32,7 @@ export const festivals = [
 		when: 'Annual · By invitation',
 		description:
 			'A community gathering celebrating traditional healing knowledge and island identity. Programs and public participation are set locally; approach healers only by invitation and with community guidance.',
-		image:
-			'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'A quiet, warmly lit space for reflection and cultural learning',
+		image: '/images/folk-healing-festival.webp',
+		imageAlt: 'Young performers carrying colorful props during a community parade',
 	},
 ];
